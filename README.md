@@ -10,7 +10,7 @@ Eu passei mais de 20 anos vendendo software B2B de forma consultiva, liderando t
 
 O crm-vagas capta vagas, filtra, pontua, organiza num funil tipo CRM e mede o resultado.
 
-- **Captação:** alertas de vaga do LinkedIn chegam por e-mail, uma vaga por mensagem, cerca de 12 por dia. Um Google Apps Script arquiva e entrega os links para o fluxo.
+- **Captação:** o sistema começou simples, com os alertas de vaga do LinkedIn chegando por e-mail, uma vaga por mensagem, cerca de 12 por dia, e um Google Apps Script arquivando e entregando os links para o fluxo. Fui percebendo possibilidades de ampliação e as fontes cresceram: passei a usar o Apify para raspar anúncios públicos e hoje tenho também o Muse trabalhando na captação e na classificação, sempre com a mesma régua de qualificação por cima de qualquer fonte nova.
 - **Extração:** um fluxo no n8n lê cada anúncio e extrai os campos que importam para decidir: cargo, empresa, modalidade, cidade, regime, remuneração quando existe, requisitos e sinais de alerta como trabalho aos sábados, só comissão ou idioma acima do básico.
 - **Filtros duros:** empresas bloqueadas, vaga fora do português, presencial fora da minha cidade e vetos de regra saem antes da pontuação. Vaga repetida é deduplicada.
 - **Pontuação:** cada vaga recebe nota de 0 a 100 por critério meu, não por achismo do modelo. Liderança pesa mais, depois natureza da atividade, cargo na lista-alvo, remuneração e setor, com penalidade para venda predominante a pessoa física. Corte em 70 para entrar na fila de decisão.
@@ -26,11 +26,17 @@ Numa semana medida, foram 232 vagas captadas, 163 depois dos filtros duros, 52 a
 - **Reabrir vaga é decisão humana.** Se eu reabro uma vaga descartada, ela volta para a minha fila mesmo abaixo do corte ou contra um veto. O sistema sugere, quem decide sou eu. Essa regra nasceu de um erro real, em que a vaga reaberta caía de novo na régua automática e eu não conseguia registrar a candidatura.
 - **Registro só vale com leitura de volta.** Toda escrita no sistema é conferida lendo o registro de volta. Resposta de sucesso da API não prova nada, e eu aprendi isso do jeito chato.
 
+A seleção completa de decisões registradas está em [decisoes.md](decisoes.md).
+
 ## Como foi construído
 
 Eu desenhei o sistema, modelei o banco SQLite e dirigi agentes de IA para construir e evoluir o código, revisando cada entrega. Não escrevi cada linha à mão, e não finjo que escrevi. Meu papel foi o de quem entende o problema, define critério, testa contra dado real e decide. É o mesmo papel que eu quero exercer como Forward Deployed Engineer: entender a dor do cliente, desenhar a solução com dados e IA e acompanhar até o ganho aparecer.
 
-Ferramentas: n8n, SQLite, Google Apps Script, Python, SQL, APIs de modelos de linguagem e um painel web próprio rodando na minha máquina.
+Ferramentas: n8n, SQLite, Google Apps Script, Apify, Python, SQL, APIs de modelos de linguagem, Muse e um painel web próprio rodando na minha máquina.
+
+## Um sistema dinâmico, como qualquer processo deve ser
+
+Nada aqui nasceu pronto nem ficou parado. As fontes de captação mudaram, o critério de pontuação já teve várias versões, a lista de cargos foi ampliada quando a medição mostrou o buraco, e cada ajuste importante virou decisão registrada. É assim que eu acredito que processo bom funciona: acompanha, mede, aprimora. E repete. Sistema que não muda com o que os dados mostram vira enfeite, e eu não construí isso para enfeitar, construí para decidir melhor e mais rápido.
 
 ## O que vem a seguir
 
